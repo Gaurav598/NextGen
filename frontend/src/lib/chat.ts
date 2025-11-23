@@ -9,7 +9,9 @@ interface BackendChatRequest {
   allow_search: boolean;
 }
 
-const BACKEND_API_URL = 'http://127.0.0.1:9999/chat';
+const BACKEND_API_URL = import.meta.env.VITE_BACKEND_URL 
+  ? `${import.meta.env.VITE_BACKEND_URL}/chat` 
+  : 'http://127.0.0.1:9999/chat';
 
 // Backend API call function
 const callBackendAPI = async (userMessage: string): Promise<string> => {
