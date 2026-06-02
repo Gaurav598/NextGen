@@ -1,17 +1,27 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Navbar } from './components/Layout/Navbar';
 import { Footer } from './components/Layout/Footer';
 import { Chatbot } from './components/Chatbot/Chatbot';
-import { Home } from './components/Pages/Home';
-import { ProfileBuilder } from './components/Pages/ProfileBuilder';
-import { Quiz } from './components/Pages/Quiz';
-import { Recommendations } from './components/Pages/Recommendations';
-import { Settings } from './components/Pages/Settings';
 import { useTheme } from './hooks/useTheme';
 import { useSettingsStore, useProgressStore } from './lib/store';
 import { initDB } from './lib/database';
 import { QRCodeModal } from './components/UI/QRCodeModal';
+import { ErrorBoundary } from './components/UI/ErrorBoundary';
+
+// Lazy loaded pages
+const Home = lazy(() => import('./components/Pages/Home').then(m => ({ default: m.Home })));
+const ProfileBuilder = lazy(() => import('./components/Pages/ProfileBuilder').then(m => ({ default: m.ProfileBuilder })));
+const Quiz = lazy(() => import('./components/Pages/Quiz').then(m => ({ default: m.Quiz })));
+const Recommendations = lazy(() => import('./components/Pages/Recommendations').then(m => ({ default: m.Recommendations })));
+const Settings = lazy(() => import('./components/Pages/Settings').then(m => ({ default: m.Settings })));
+
+// Loading Fallback
+const PageLoader = () => (
+  <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+    <div className="w-16 h-16 border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+);
 
 // Placeholder components for routes not yet implemented
 const Resources: React.FC = () => (
@@ -93,25 +103,29 @@ function App() {
 
   return (
     <Router>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-        <Navbar />
-        
-        <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/profile" element={<ProfileBuilder />} />
-            <Route path="/quiz" element={<Quiz />} />
-            <Route path="/recommendations" element={<Recommendations />} />
-            <Route path="/career/:id" element={<CareerDetail />} />
-            <Route path="/resources" element={<Resources />} />
-            <Route path="/settings" element={<Settings />} />
-          </Routes>
-        </main>
+      <ErrorBoundary>
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+          <Navbar />
+          
+          <main className="flex-1">
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/profile" element={<ProfileBuilder />} />
+                <Route path="/quiz" element={<Quiz />} />
+                <Route path="/recommendations" element={<Recommendations />} />
+                <Route path="/career/:id" element={<CareerDetail />} />
+                <Route path="/resources" element={<Resources />} />
+                <Route path="/settings" element={<Settings />} />
+              </Routes>
+            </Suspense>
+          </main>
 
-        <Footer />
-        <Chatbot />
-        <QRCodeModal />
-      </div>
+          <Footer />
+          <Chatbot />
+          <QRCodeModal />
+        </div>
+      </ErrorBoundary>
     </Router>
   );
 }

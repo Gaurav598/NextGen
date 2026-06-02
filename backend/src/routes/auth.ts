@@ -1,9 +1,11 @@
-import { Router } from 'express';
+import express from 'express';
 import { signup, login } from '../controllers/authController';
+import { validateRequest } from '../middleware/validateRequest';
+import { signupSchema, loginSchema } from '../schemas/authSchema';
 
-const router = Router();
+const router = express.Router();
 
-router.post('/signup', signup);
-router.post('/login', login);
+router.post('/signup', validateRequest(signupSchema), signup);
+router.post('/login', validateRequest(loginSchema), login);
 
 export default router;
