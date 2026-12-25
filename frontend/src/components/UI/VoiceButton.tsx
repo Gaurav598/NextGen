@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { MicrophoneIcon } from '@heroicons/react/24/outline';
-import { useVoice, useVoiceCommands } from '../../hooks/useVoice';
+import { useVoice } from '../../hooks/useVoice';
 import { useTranslation } from '../../lib/translations';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { motionVariants } from '../../lib/motionVariants';
@@ -11,9 +11,8 @@ interface VoiceButtonProps {
   className?: string;
 }
 
-export const VoiceButton: React.FC<VoiceButtonProps> = ({ onCommand, className = '' }) => {
+export const VoiceButton: React.FC<VoiceButtonProps> = ({ className = '' }) => {
   const { isListening, startListening, stopListening, isSupported } = useVoice();
-  const { processCommand } = useVoiceCommands();
   const { t } = useTranslation();
   const reducedMotion = useReducedMotion();
   const variants = reducedMotion ? {} : motionVariants;

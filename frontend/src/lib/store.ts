@@ -263,7 +263,7 @@ export const useChatStore = create<ChatState>()(
 
 export const useSettingsStore = create<SettingsState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       settings: defaultSettings,
       isOnline: navigator.onLine,
       voiceRecognition: false,
@@ -290,7 +290,7 @@ export const useSettingsStore = create<SettingsState>()(
 
 export const useProgressStore = create<ProgressState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       progress: defaultProgress,
       updateProgress: (updates) => set(state => ({
         progress: { ...state.progress, ...updates }
@@ -316,7 +316,7 @@ export const useProgressStore = create<ProgressState>()(
   )
 );
 
-export const useAppStore = create<AppState>((set, get) => ({
+export const useAppStore = create<AppState>((set) => ({
   isLoading: false,
   error: null,
   showQRCode: false,

@@ -11,7 +11,6 @@ import { useChatStore } from '../../lib/store';
 import { sendMessageToBot, handleQuickAction } from '../../lib/chat';
 import { motionVariants } from '../../lib/motionVariants';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { Button } from '../UI/Button';
 import { LoadingSpinner } from '../UI/LoadingSpinner';
 
 const quickActions = [
@@ -75,7 +74,7 @@ export const ChatWindow: React.FC = () => {
         sender: 'bot',
         actions: Math.random() > 0.7 ? quickActions.map(action => action.label).slice(0, 2) : undefined
       });
-    } catch (error) {
+    } catch {
       addMessage({
         content: "I apologize, but I'm having trouble processing your request. Please try again.",
         sender: 'bot'
@@ -98,7 +97,7 @@ export const ChatWindow: React.FC = () => {
         content: response,
         sender: 'bot'
       });
-    } catch (error) {
+    } catch {
       addMessage({
         content: "I couldn't process that action right now. Please try again.",
         sender: 'bot'

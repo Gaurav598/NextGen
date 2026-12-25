@@ -71,7 +71,6 @@ export const ProgressDisplay: React.FC<ProgressDisplayProps> = ({
   color = 'primary'
 }) => {
   const reducedMotion = useReducedMotion();
-  const variants = reducedMotion ? {} : motionVariants;
 
   const colorClasses = {
     primary: 'from-primary-500 to-primary-600',

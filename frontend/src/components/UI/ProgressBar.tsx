@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { motionVariants } from '../../lib/motionVariants';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface ProgressBarProps {
@@ -17,7 +16,6 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   color = 'primary'
 }) => {
   const reducedMotion = useReducedMotion();
-  const variants = reducedMotion ? {} : motionVariants;
 
   const colorClasses = {
     primary: 'bg-primary-600 dark:bg-primary-500',

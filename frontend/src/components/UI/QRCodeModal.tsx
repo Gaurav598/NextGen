@@ -27,7 +27,7 @@ const handleClose = () => {
           text: t ? t("qrCodeTitle") : "QR Code",
           url: qrCodeUrl || window.location.href,
         });
-      } catch (error) {
+      } catch {
         console.log('Share cancelled or failed');
       }
     } else {

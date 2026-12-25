@@ -1,12 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useSettingsStore } from '../lib/store';
 
-interface VoiceRecognitionResult {
-  transcript: string;
-  confidence: number;
-  isFinal: boolean;
-}
-
 interface UseVoiceReturn {
   isListening: boolean;
   transcript: string;

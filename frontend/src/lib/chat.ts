@@ -1,5 +1,3 @@
-import type { ChatMessage } from './store';
-
 // Backend API integration
 interface BackendChatRequest {
   model_name: string;

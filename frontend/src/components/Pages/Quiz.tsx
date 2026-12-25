@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   QuestionMarkCircleIcon,
@@ -79,7 +79,6 @@ export const Quiz: React.FC = () => {
   const { t } = useTranslation();
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [timeStarted] = useState(Date.now());
   const [selectedOption, setSelectedOption] = useState<string>('');
   const reducedMotion = useReducedMotion();
   const variants = reducedMotion ? {} : motionVariants;
@@ -109,9 +108,6 @@ export const Quiz: React.FC = () => {
   };
 
   const completeQuiz = (finalAnswers: Record<string, string>) => {
-    const timeCompleted = Date.now();
-    const duration = timeCompleted - timeStarted;
-
     // Calculate scores based on answers
     const scores = calculateScores(finalAnswers);
     
@@ -199,7 +195,7 @@ export const Quiz: React.FC = () => {
 
     const recommendations: string[] = [];
 
-    sortedScores.forEach(([category, score]) => {
+    sortedScores.forEach(([category]) => {
       switch (category) {
         case 'technical':
           recommendations.push('Software Developer', 'Data Scientist', 'Cybersecurity Analyst');
